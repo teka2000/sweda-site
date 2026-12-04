@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWEDA — Collection 01</title>
+<meta name="description" content="Sweda half-sleeve tees, Collection 01. Washed Charcoal, Noir and Bordeaux. Spin each tee 360 degrees.">
+<meta property="og:title" content="SWEDA — Collection 01">
+<meta property="og:description" content="Half-sleeve tees. Pick one up and spin it 360.">
+<style>
+:root{--bg:#070506;--neon:#c2305a;--neon2:#f1e3d0;--ink:#f6ede2;--mute:#9b8d88}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font-family:"Helvetica Neue",Arial,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:
+ radial-gradient(900px 600px at 50% -10%,rgba(226,70,120,.22),transparent 70%),
+ linear-gradient(rgba(226,70,120,.07) 1px,transparent 1px) 0 0/64px 64px,
+ linear-gradient(90deg,rgba(226,70,120,.07) 1px,transparent 1px) 0 0/64px 64px;
+ mask-image:linear-gradient(#000 40%,transparent 100%);-webkit-mask-image:linear-gradient(#000 40%,transparent 100%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 4vw;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);mix-blend-mode:normal}
+nav b{color:var(--ink);letter-spacing:.5em}
+.hero{position:relative;z-index:1;height:78vh;min-height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hero h1{font-size:clamp(64px,17vw,230px);font-weight:900;letter-spacing:.06em;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--neon);
+ text-shadow:0 0 22px rgba(226,70,120,.7),0 0 80px rgba(226,70,120,.45);animation:flick 6s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}97%{opacity:1}}
+.hero p{margin-top:28px;font-size:12px;letter-spacing:.5em;text-transform:uppercase;color:var(--mute)}
+.hero .go{margin-top:46px;font-size:11px;letter-spacing:.4em;color:var(--neon2);text-decoration:none;text-transform:uppercase;border:1px solid rgba(241,227,208,.4);padding:14px 26px;border-radius:40px;transition:.3s}
+.hero .go:hover{background:rgba(241,227,208,.1);box-shadow:0 0 30px rgba(241,227,208,.35)}
+
+/* rack */
+.rack{position:relative;z-index:2;overflow-x:clip;min-height:100vh;padding:130px 0 90px}
+.rack h2{position:absolute;top:36px;left:4vw;font-size:11px;letter-spacing:.4em;color:var(--mute);text-transform:uppercase;font-weight:400}
+.rack h2 span{color:var(--neon2)}
+.items{position:relative;display:flex;justify-content:center;gap:2vw;padding:0 4vw;margin-top:-20px}
+.item{position:relative;width:min(30vw,390px);flex:none;cursor:pointer;transform-origin:50% 0;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .5s,filter .5s;z-index:2}
+.item.sel{z-index:20;cursor:default}
+.swing{transform-origin:50% 50%;animation:swing 5.5s ease-in-out infinite alternate;transition:transform .5s}
+.item:nth-child(2) .swing{animation-duration:6.4s;animation-delay:-2s}
+.item:nth-child(3) .swing{animation-duration:5s;animation-delay:-3.4s}
+@keyframes swing{from{transform:translateY(-5px)}to{transform:translateY(5px)}}
+.item:not(.sel):hover .swing{animation-duration:2.4s}
+.item:not(.sel):hover .tee3d{transform:translateY(-8px)}
+.item.sel .swing{animation:none;transform:none}
+.tee3d{position:relative;z-index:1;perspective:1200px;transition:transform .4s}
+.tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.flipper{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.8,.2,1);aspect-ratio:380/334}
+.item.flipped .flipper{transform:rotateY(180deg)}
+.face{pointer-events:none;position:absolute;inset:-3% -9%;width:118%;height:auto;max-width:none;-webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 62%,transparent 100%);backface-visibility:hidden;-webkit-backface-visibility:hidden;}
+.face.b{transform:rotateY(180deg)}
+.v360{position:absolute;left:-9%;top:-3%;width:118%;height:auto;z-index:3;cursor:grab;touch-action:pan-y;-webkit-mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 52% 54% at 50% 50%,#000 62%,transparent 100%)}
+.v360.grab{cursor:grabbing}
+.item.has3d .tilt{visibility:hidden}
+.drag{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--neon2);opacity:0;transition:.4s;pointer-events:none;z-index:4}
+.item.sel .drag{opacity:.85}
+.v360{position:absolute;left:-14%;top:-6%;width:128%;height:118%;z-index:3;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 0 18px rgba(226,70,120,.5)) drop-shadow(0 40px 36px rgba(0,0,0,.75))}
+.v360.grab{cursor:grabbing}
+.item.has3d .tilt{visibility:hidden}
+.drag{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--neon2);opacity:0;transition:.4s;pointer-events:none;z-index:4}
+.item.sel .drag{opacity:.85}
+
+.tag{text-align:center;margin-top:18px;font-size:10px;letter-spacing:.35em;text-transform:uppercase;color:var(--mute);transition:.4s}
+.tag b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px;letter-spacing:.3em}
+.rack.has-sel .item:not(.sel){opacity:.18;filter:blur(3px) saturate(.6);pointer-events:none}
+.rack.has-sel .item.sel .tag{opacity:0}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(226,70,120,.12));
+ mask-image:linear-gradient(transparent,#000);-webkit-mask-image:linear-gradient(transparent,#000);z-index:0}
+.hint{text-align:center;margin-top:46px;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--neon2);animation:pulse 2.4s infinite;transition:opacity .4s}
+.rack.has-sel .hint{visibility:hidden}
+@keyframes pulse{50%{opacity:.35}}
+
+/* panel */
+.panel{position:absolute;z-index:30;top:50%;right:6vw;width:min(34vw,430px);transform:translate(40px,-50%);opacity:0;pointer-events:none;transition:.7s .15s cubic-bezier(.2,.9,.2,1)}
+.rack.has-sel .panel{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.panel .n{font-size:11px;letter-spacing:.4em;color:var(--neon2)}
+.panel h3{font-size:clamp(34px,4.4vw,64px);font-weight:900;line-height:1;margin:14px 0 18px;letter-spacing:.02em}
+.panel p{color:#bdaea8;line-height:1.7;font-size:15px;margin-bottom:26px}
+.sw{display:flex;gap:10px;align-items:center;margin-bottom:28px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+.sw i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+button{font:inherit;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);background:transparent;border:1px solid rgba(241,227,208,.45);padding:14px 22px;border-radius:40px;cursor:pointer;transition:.25s}
+button:hover{background:rgba(241,227,208,.12);box-shadow:0 0 24px rgba(241,227,208,.3)}
+button.solid{background:var(--neon);border-color:var(--neon);box-shadow:0 0 26px rgba(226,70,120,.6)}
+.dots{display:flex;gap:8px;margin-top:26px}
+.dots span{width:26px;height:3px;background:#3a2229;border-radius:2px;cursor:pointer;transition:.3s}
+.dots span.on{background:var(--neon2);box-shadow:0 0 10px var(--neon2)}
+
+/* details */
+.det{position:relative;z-index:2;padding:80px 4vw 120px}
+.det h2{font-size:11px;letter-spacing:.4em;color:var(--mute);text-transform:uppercase;font-weight:400;margin-bottom:34px}
+.det h2 span{color:var(--neon2)}
+.grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:18px;align-items:stretch}
+.grid figure{position:relative;overflow:hidden;border:1px solid rgba(226,70,120,.3);border-radius:4px;box-shadow:0 0 40px rgba(226,70,120,.12);min-height:340px}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s}
+.grid figure:hover img{transform:scale(1.06)}
+.grid figcaption{position:absolute;left:14px;bottom:12px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px #000}
+footer{position:relative;z-index:2;text-align:center;padding:70px 4vw 90px;border-top:1px solid rgba(226,70,120,.2)}
+footer b{display:block;font-size:clamp(40px,10vw,120px);font-weight:900;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1.5px var(--neon);text-shadow:0 0 30px rgba(226,70,120,.5)}
+footer span{display:block;margin-top:20px;font-size:11px;letter-spacing:.4em;color:var(--mute);text-transform:uppercase}
+
+@media(max-width:820px){
+ .rack{padding-top:120px;min-height:auto}
+ .items{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:4vw;padding:20px 12vw 40px;margin-top:-10px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ .items::-webkit-scrollbar{display:none}
+ .item{width:76vw;scroll-snap-align:center}
+ .rack.has-sel .items{overflow:visible}
+ .panel{position:relative;top:auto;right:auto;width:auto;margin:80px 7vw 0;transform:translateY(20px);display:none}
+ .rack.has-sel .panel{display:block;transform:none}
+ .panel p{font-size:14px}
+ .grid{grid-template-columns:1fr 1fr}.grid figure:first-child{grid-column:1/3;min-height:220px}.grid figure{min-height:260px}
+}
+</style>
+</head>
+<body>
+<nav><b>SWEDA</b><span>Collection 01</span></nav>
+
+<section class="hero">
+ <h1>SWEDA</h1>
+ <p>Half-sleeve tees · Collection 01</p>
+ <a class="go" href="#rack">Enter the collection</a>
+</section>
+
+<section class="rack" id="rack">
+ <h2><span>01</span> / The Collection</h2>
+  <div class="items" id="items"></div>
+ <div class="hint">Tap a tee to pick it up, then drag to spin it</div>
+ <div class="panel" id="panel">
+  <div class="n" id="pn"></div>
+  <h3 id="pt"></h3>
+  <p id="pd"></p>
+  <div class="sw"><i id="pc"></i><span id="pcn"></span></div>
+  <div class="btns"><button class="solid" id="flip">Flip &middot; Front / Back</button><button id="back">Back</button></div>
+  <div class="dots" id="dots"></div>
+ </div>
+ <div class="floor"></div>
+</section>
+
+<section class="det">
+ <h2><span>02</span> / Up close</h2>
+ <div class="grid">
+  <figure><img data-d="0" alt="Sweda script, washed charcoal"><figcaption>Script · Charcoal</figcaption></figure>
+  <figure><img data-d="1" alt="Pink script on black"><figcaption>Script · Noir</figcaption></figure>
+  <figure><img data-d="2" alt="Cream lettering on burgundy"><figcaption>Lettering · Bordeaux</figcaption></figure>
+ </div>
+</section>
+
+<footer><b>SWEDA</b><span>Collection 01</span></footer>
+
+<script src="6-frames.js"></script>
+<script src="5-viewer.js"></script>
+<script>
+document.querySelectorAll("img[data-d]").forEach(i=>i.src=SWEDA_FRAMES.d[+i.dataset.d]);
+const TEES=[
+ {id:'charcoal',n:'01',name:'Washed Charcoal',col:'#3b3d42',desc:'Garment-washed charcoal half-sleeve with the Sweda script embroidered on the chest. Boxy cut, relaxed fit.'},
+ {id:'noir',n:'02',name:'Noir',col:'#0b0b0d',desc:'Black half-sleeve with a pink script on the chest and a vertical line of raised lettering down the side.'},
+ {id:'bordeaux',n:'03',name:'Bordeaux',col:'#6a1126',desc:'Burgundy half-sleeve with a cream script on the chest and raised cream lettering along the side.'}
+];
+const itemsEl=document.getElementById('items'),rack=document.getElementById('rack');
+TEES.forEach((t,i)=>{
+ const d=document.createElement('div');d.className='item';d.dataset.i=i;
+ d.innerHTML=`<div class="swing"><div class="tee3d"><div class="tilt"><div class="flipper">
+  <img class="face f" src="${SWEDA_FRAMES[t.id][0]}" alt="${t.name} front" draggable="false">
+  <img class="face b" src="${SWEDA_FRAMES[t.id][6]}" alt="${t.name} back" draggable="false"></div></div></div></div>
+  <div class="tag"><b>${t.name}</b>${t.n} / 03</div>`;
+ itemsEl.appendChild(d);
+});
+const items=[...itemsEl.children],dots=document.getElementById('dots');
+TEES.forEach((_,i)=>{const s=document.createElement('span');s.onclick=()=>select(i);dots.appendChild(s)});
+let cur=-1;
+const mobile=()=>innerWidth<=820;
+function place(){
+ items.forEach((el,i)=>{
+  el.style.transform='';
+  if(i!==cur)return;
+  const r=el.getBoundingClientRect(), cr=rack.getBoundingClientRect();
+  const cx=r.left+r.width/2;
+  const target=mobile()?innerWidth/2:cr.left+cr.width*0.30;
+  const sc=mobile()?1.05:1.12;
+  el.style.transform=`translate(${target-cx}px,${mobile()?30:40}px) scale(${sc})`;
+ });
+}
+function show3d(i){
+ const el=items[i],h=el.querySelector('.tee3d');
+ if(!h.querySelector('.drag')){const d=document.createElement('div');d.className='drag';d.textContent='\u2190 Drag to spin 360\u00b0 \u2192';h.appendChild(d)}
+ SWEDA_VIEW.show(TEES[i].id,h).then(()=>{if(cur===i){el.classList.add('has3d');requestAnimationFrame(()=>SWEDA_VIEW.resize())}});
+}
+function show3d(i){
+ const el=items[i],h=el.querySelector('.tee3d');
+ if(!h.querySelector('.drag')){const d=document.createElement('div');d.className='drag';d.textContent='\u2190 Drag to spin 360\u00b0 \u2192';h.appendChild(d)}
+ SWEDA_VIEW.show(TEES[i].id,h).then(()=>{if(cur===i)el.classList.add('has3d')});
+}
+function select(i){
+ if(cur>=0&&cur!==i){items[cur].classList.remove('sel','flipped','has3d');SWEDA_VIEW.hide()}
+ cur=i;
+ items.forEach((e,k)=>e.classList.toggle('sel',k===i));
+ rack.classList.add('has-sel');
+ const t=TEES[i];
+ pn.textContent=t.n+' / 03';pt.textContent=t.name;pd.textContent=t.desc;pc.style.background=t.col;pcn.textContent=t.name;
+ [...dots.children].forEach((s,k)=>s.classList.toggle('on',k===i));
+ // reset any horizontal scroll influence before measuring
+ requestAnimationFrame(place);
+ show3d(i);
+ if(mobile())setTimeout(()=>document.getElementById('panel').scrollIntoView({behavior:'smooth',block:'nearest'}),400);
+}
+function close(){
+ if(cur<0)return;
+ const el=items[cur];el.classList.remove('sel','flipped','has3d');SWEDA_VIEW.hide();el.style.transform='';
+ el.querySelector('.tilt').style.setProperty('--rx','0deg');el.querySelector('.tilt').style.setProperty('--ry','0deg');
+ cur=-1;rack.classList.remove('has-sel');
+}
+items.forEach((el,i)=>el.addEventListener('click',e=>{
+ if(cur===i)return;
+ select(i)}));
+flip.onclick=()=>SWEDA_VIEW.flip();
+back.onclick=close;
+addEventListener('keydown',e=>{if(e.key==='Escape')close();if(cur>=0&&e.key==='ArrowRight')select((cur+1)%3);if(cur>=0&&e.key==='ArrowLeft')select((cur+2)%3);if(cur>=0&&e.key===' '){e.preventDefault();SWEDA_VIEW.flip()}});
+rack.addEventListener('click',e=>{if(cur>=0&&!e.target.closest('.item,.panel'))close()});
+addEventListener('resize',()=>{if(cur>=0){items[cur].style.transform='';requestAnimationFrame(()=>{place();SWEDA_VIEW.resize()})}});
+// pointer tilt on selected tee
+addEventListener('pointermove',e=>{
+ if(cur<0||mobile()||true)return;
+ const el=items[cur],r=el.getBoundingClientRect();
+ const x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+ const t=el.querySelector('.tilt');
+ t.style.setProperty('--ry',(x*28).toFixed(1)+'deg');t.style.setProperty('--rx',(-y*18).toFixed(1)+'deg');
+});
+// cursor glow
+const g=document.createElement('div');g.style.cssText='position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;left:0;top:0;background:radial-gradient(circle,rgba(226,70,120,.16),transparent 65%);transform:translate(-999px,-999px)';document.body.appendChild(g);
+addEventListener('pointermove',e=>g.style.transform=`translate(${e.clientX-260}px,${e.clientY-260}px)`);
+</script>
+</body>
+</html>
