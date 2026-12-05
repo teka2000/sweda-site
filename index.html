@@ -467,12 +467,30 @@ addEventListener('pointermove',e=>g.style.transform=`translate(${e.clientX-260}p
 
 // scroll progress
 const prog=document.getElementById('prog');
-// a refresh opens at the top unless the URL carries a real anchor
+// a refresh always opens at the top; a shared link with a real anchor still lands on its section
+const navType=(performance.getEntriesByType('navigation')[0]||{}).type||'navigate';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-const pinTop=()=>{if(location.hash)return;scrollTo(0,0);requestAnimationFrame(()=>{if(!location.hash&&scrollY)scrollTo(0,0)})};
-pinTop();
+const cleanHash=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
+let userMoved=false;
+['touchstart','pointerdown','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>{userMoved=true},{passive:true,once:true}));
+// the page's own links scroll the page without writing a hash into the address bar
+document.addEventListener('click',e=>{
+ const a=e.target&&e.target.closest?e.target.closest('a[href^="#"]'):null;
+ if(!a)return;
+ const id=a.getAttribute('href').slice(1),t=id?document.getElementById(id):null;
+ if(!t)return;
+ e.preventDefault();
+ t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+ cleanHash();
+},true);
+const wantTop=()=>navType==='reload'||!location.hash;
+const pinTop=()=>{if(!wantTop())return;cleanHash();scrollTo(0,0)};
+[0,50,150,350,700].forEach(ms=>setTimeout(()=>{if(!userMoved)pinTop()},ms));
+requestAnimationFrame(pinTop);
 addEventListener('load',pinTop);
-addEventListener('pageshow',pinTop);
+addEventListener('pageshow',()=>{if(!userMoved)pinTop()});
+let settle=true;setTimeout(()=>{settle=false},1400);
+addEventListener('scroll',()=>{if(settle&&!userMoved&&wantTop()&&scrollY)scrollTo(0,0)},{passive:true});
 // hero wordmark zoom: scale tracks scroll through the hero, transform only
 const heroEl=document.querySelector('.hero');
 const heroMark=heroEl?heroEl.querySelector('h1'):null;
