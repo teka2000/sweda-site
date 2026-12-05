@@ -249,7 +249,6 @@ footer span{display:block;margin-top:20px;font-size:11px;letter-spacing:.4em;col
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transition:none}.rv.wcard{transform:none}.hero h1 .l{animation:none!important;opacity:1}}
 </style>
-<link rel="preload" as="image" href="summer-01-poster.jpg"><link rel="preload" as="image" href="summer-02-poster.jpg"><link rel="preload" as="image" href="summer-03-poster.jpg">
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
@@ -299,14 +298,6 @@ footer span{display:block;margin-top:20px;font-size:11px;letter-spacing:.4em;col
   <div class="dots" id="dots"></div>
  </div>
  <div class="floor"></div>
- <div class="film">
-  <p class="flabel">02 / In motion</p>
-  <div class="frow">
-   <div class="fclip"><img class="fpost" src="summer-01-poster.jpg" alt="" decoding="async"><video muted loop playsinline preload="metadata" poster="summer-01-poster.jpg"><source src="summer-01.webm" type="video/webm"><source src="summer-01.mp4" type="video/mp4"></video></div>
-   <div class="fclip"><img class="fpost" src="summer-02-poster.jpg" alt="" decoding="async"><video muted loop playsinline preload="metadata" poster="summer-02-poster.jpg"><source src="summer-02.webm" type="video/webm"><source src="summer-02.mp4" type="video/mp4"></video></div>
-   <div class="fclip"><img class="fpost" src="summer-03-poster.jpg" alt="" decoding="async"><video muted loop playsinline preload="metadata" poster="summer-03-poster.jpg"><source src="summer-03.mp4" type="video/mp4"></video></div>
-  </div>
- </div>
 </section>
 
 <section class="det">
@@ -543,12 +534,6 @@ if(heroMark&&!reduceMotion.matches){
 addEventListener('scroll',()=>{if(!pRaf)pRaf=requestAnimationFrame(pUpd)},{passive:true});
 addEventListener('resize',pUpd);pUpd();
 // reveal on scroll: only added when motion is allowed, so content is never hidden without it
-const clips=[...document.querySelectorAll('.fclip video')];
-clips.forEach(v=>v.addEventListener('playing',()=>v.classList.add('on')));
-if(clips.length&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){const p=v.play();if(p&&p.catch)p.catch(()=>{})}else{v.pause()}}),{threshold:.4});
- clips.forEach(v=>vo.observe(v));
-}
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px',threshold:.06});
  document.querySelectorAll('.wcard,.item').forEach(el=>{el.classList.add('rv');io.observe(el)});
